@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -26,109 +27,131 @@ body {
     user-select: none;
 }
 
+/* Позиционирование */
+
 #stage {
     position: fixed;
-    left: 50%;
-    bottom: 25px;
-    transform: translateX(-50%) translateY(15px);
-    transform-origin: center bottom;
+    right: 25px;
+    bottom: 0;
+
+    left: auto;
+
+    width: 220px;
+    height: 220px;
+
+    transform: translateY(10px);
+    transform-origin: right bottom;
+
     opacity: 0;
-    transition: opacity .3s ease, transform .3s ease;
+    transition: opacity .25s ease, transform .25s ease;
+
     pointer-events: none;
 }
 
 #stage.on {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
 }
+
+/* Полностью прозрачная панель */
 
 #panel {
-    position: relative;
-    width: 260px;
-    padding: 12px 17px 12px;
-    border-radius: 12px;
-    background: linear-gradient(
-        145deg,
-        rgba(10,17,23,.88),
-        rgba(7,12,17,.78)
-    );
-    border: 1px solid rgba(112,220,235,.10);
-    box-shadow: 0 8px 30px rgba(0,0,0,.25);
-    overflow: hidden;
-}
-
-#panel::before {
-    content: "";
     position: absolute;
-    top: 0;
-    left: 55px;
-    right: 55px;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(90,225,230,.65),
-        transparent
-    );
+    left: 50%;
+    bottom: 0;
+
+    width: 220px;
+    height: 220px;
+
+    transform: translateX(-50%);
+
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
 }
 
+#panel::before,
 #brand {
-    text-align: center;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: rgba(153,215,220,.45);
-    margin-bottom: 3px;
+    display: none;
 }
+
+/* Циферблат */
 
 #gaugeWrap {
-    position: relative;
-    width: 210px;
-    height: 210px;
-    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 190px;
+    height: 190px;
+
+    transform: translateX(-50%);
 }
 
 #gauge {
-    width: 210px;
-    height: 210px;
+    display: block;
+    width: 190px;
+    height: 190px;
     overflow: visible;
 }
+
+/* Скорость */
 
 #readout {
     position: absolute;
     inset: 0;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     padding-top: 5px;
 }
 
 #speedVal {
     font-family: 'Orbitron', monospace;
-    font-size: 46px;
+    font-size: 43px;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -2px;
-    color: #e8ffff;
+
+    color: #eaffff;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 18px rgba(75,220,230,.24);
+
+    text-shadow:
+        0 0 10px rgba(75,220,230,.35),
+        0 0 24px rgba(75,220,230,.15);
 }
 
 #unit {
-    margin-top: 7px;
+    margin-top: 6px;
+
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: rgba(104,222,225,.7);
+
+    color: rgba(104,222,225,.85);
     padding-left: 3px;
 }
 
+/* Топливо */
+
 #fuelrow {
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+
+    transform: translateX(-50%);
+
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 1px;
+    gap: 8px;
+
+    width: 150px;
 }
 
 #fuelIcon {
@@ -137,18 +160,22 @@ body {
 
 #fuelbar {
     flex: 1;
-    height: 4px;
+    height: 3px;
+
     border-radius: 5px;
-    background: rgba(255,255,255,.09);
+    background: rgba(255,255,255,.16);
     overflow: hidden;
 }
 
 #fuelFill {
     height: 100%;
     width: 0%;
+
     border-radius: 5px;
+
     background: linear-gradient(90deg,#35cbd4,#82e9dc);
-    box-shadow: 0 0 9px rgba(53,203,212,.4);
+    box-shadow: 0 0 8px rgba(53,203,212,.5);
+
     transition: width .25s ease, background .25s ease;
 }
 
@@ -166,36 +193,50 @@ body {
 }
 
 #fuelVal {
-    width: 34px;
+    width: 32px;
+
     text-align: right;
+
     font-family: 'Orbitron', monospace;
-    font-size: 10px;
-    color: rgba(205,240,240,.75);
+    font-size: 9px;
+
+    color: rgba(220,245,245,.85);
 }
 
+/* Индикаторы */
+
 #leds {
+    position: absolute;
+    left: 50%;
+    bottom: -23px;
+
+    transform: translateX(-50%);
+
     display: flex;
-    gap: 7px;
-    margin-top: 11px;
+    justify-content: center;
+    gap: 15px;
+
+    width: 190px;
 }
 
 .led {
-    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    height: 25px;
-    border-radius: 5px;
-    background: rgba(255,255,255,.035);
-    border: 1px solid rgba(255,255,255,.045);
+    gap: 5px;
+
+    height: 19px;
+
+    background: transparent;
+    border: none;
+
     transition: .2s;
 }
 
 .led b {
     font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    color: rgba(255,255,255,.25);
+    font-size: 10px;
+    color: rgba(255,255,255,.35);
 }
 
 .led i {
@@ -203,21 +244,17 @@ body {
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
-    color: rgba(255,255,255,.3);
-}
 
-.led.on {
-    background: rgba(57,217,223,.08);
-    border-color: rgba(57,217,223,.22);
+    color: rgba(255,255,255,.4);
 }
 
 .led.on b {
     color: #62e2df;
-    text-shadow: 0 0 9px rgba(57,217,223,.6);
+    text-shadow: 0 0 9px rgba(57,217,223,.7);
 }
 
 .led.on i {
-    color: rgba(160,230,225,.8);
+    color: rgba(160,230,225,.85);
 }
 
 /* SVG */
@@ -227,43 +264,45 @@ svg circle {
 }
 
 #track {
-    stroke: rgba(255,255,255,.075);
-    stroke-width: 7;
+    stroke: rgba(255,255,255,.13);
+    stroke-width: 6;
     stroke-linecap: round;
 }
 
 #arcFg {
     stroke: url(#gradSpeed);
-    stroke-width: 7;
+    stroke-width: 6;
     stroke-linecap: round;
     filter: url(#glow);
 }
 
 .tick {
-    stroke: rgba(255,255,255,.19);
-    stroke-width: 1.4;
+    stroke: rgba(255,255,255,.28);
+    stroke-width: 1.2;
 }
 
 .tick.major {
-    stroke: rgba(140,225,225,.65);
-    stroke-width: 2;
+    stroke: rgba(140,225,225,.8);
+    stroke-width: 1.8;
 }
 
 .ticklbl {
     font-family: 'Orbitron', monospace;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 600;
-    fill: rgba(190,235,235,.58);
+    fill: rgba(205,240,240,.7);
 }
 
-@media(max-width: 800px) {
+/* Адаптация */
+
+@media(max-height: 600px) {
     #stage {
-        bottom: 18px;
-        transform: translateX(-50%) scale(.85) translateY(15px);
+        transform: translateX(-50%) scale(.8) translateY(10px);
+        transform-origin: center bottom;
     }
 
     #stage.on {
-        transform: translateX(-50%) scale(.85) translateY(0);
+        transform: translateX(-50%) scale(.8) translateY(0);
     }
 }
 </style>
@@ -275,45 +314,37 @@ svg circle {
 
     <div id="panel">
 
-        <div id="brand">WATERFALL RP</div>
-
         <div id="gaugeWrap">
 
-            <svg id="gauge" viewBox="0 0 210 210">
+            <svg id="gauge" viewBox="0 0 190 190">
 
                 <defs>
 
-                    <linearGradient id="gradSpeed"
-                        x1="0" y1="0" x2="1" y2="1">
-
+                    <linearGradient id="gradSpeed" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0" stop-color="#55dce0"/>
                         <stop offset=".55" stop-color="#8af0dc"/>
                         <stop offset="1" stop-color="#d0ffff"/>
-
                     </linearGradient>
 
                     <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-
                         <feGaussianBlur stdDeviation="3" result="blur"/>
-
                         <feMerge>
                             <feMergeNode in="blur"/>
                             <feMergeNode in="SourceGraphic"/>
                         </feMerge>
-
                     </filter>
 
                 </defs>
 
                 <circle id="track"
-                    cx="105" cy="105" r="77"
-                    transform="rotate(135 105 105)"/>
+                    cx="95" cy="95" r="72"
+                    transform="rotate(135 95 95)"/>
 
                 <g id="ticks"></g>
 
                 <circle id="arcFg"
-                    cx="105" cy="105" r="77"
-                    transform="rotate(135 105 105)"/>
+                    cx="95" cy="95" r="72"
+                    transform="rotate(135 95 95)"/>
 
             </svg>
 
@@ -326,7 +357,7 @@ svg circle {
 
         <div id="fuelrow">
 
-            <svg id="fuelIcon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <svg id="fuelIcon" width="15" height="15" viewBox="0 0 24 24" fill="none">
 
                 <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"
                     stroke="#76dfe0" stroke-width="1.6"/>
@@ -376,9 +407,9 @@ var $ = function(id) {
 
 var MAX_SPEED = 240;
 var SWEEP = 240;
-var CX = 105;
-var CY = 105;
-var R = 77;
+var CX = 95;
+var CY = 95;
+var R = 72;
 
 var C = 2 * Math.PI * R;
 var ARC = C * (SWEEP / 360);
@@ -411,8 +442,8 @@ for(var d = 0; d <= SWEEP; d += 5) {
 
     var a = d * Math.PI / 180;
 
-    var r1 = 94;
-    var r0 = 94 - (major ? 9 : 5);
+    var r1 = 87;
+    var r0 = 87 - (major ? 8 : 4);
 
     var line = document.createElementNS(NS, 'line');
 
@@ -432,8 +463,8 @@ for(var d = 0; d <= SWEEP; d += 5) {
 
         var text = document.createElementNS(NS, 'text');
 
-        text.setAttribute('x', CX + 69 * Math.cos(a));
-        text.setAttribute('y', CY + 69 * Math.sin(a) + 3);
+        text.setAttribute('x', CX + 62 * Math.cos(a));
+        text.setAttribute('y', CY + 62 * Math.sin(a) + 3);
 
         text.setAttribute('text-anchor', 'middle');
         text.setAttribute('class', 'ticklbl');
@@ -464,7 +495,6 @@ var disp = {
 function update(speed, fuel, engine, lights) {
 
     target.speed = Math.max(0, +speed || 0);
-
     target.fuel = Math.max(0, Math.min(100, +fuel || 0));
 
     target.engine = engine ? 1 : 0;
@@ -494,10 +524,7 @@ function render() {
         disp.speed = target.speed;
     }
 
-    var frac = Math.max(
-        0,
-        Math.min(1, disp.speed / MAX_SPEED)
-    );
+    var frac = Math.max(0, Math.min(1, disp.speed / MAX_SPEED));
 
     arcFg.setAttribute(
         'stroke-dashoffset',
@@ -541,13 +568,8 @@ if(window.cef && typeof cef.on === 'function') {
         update(speed, fuel, engine, lights);
     });
 
-    cef.on('showSpeedo', function() {
-        show();
-    });
-
-    cef.on('hideSpeedo', function() {
-        hide();
-    });
+    cef.on('showSpeedo', show);
+    cef.on('hideSpeedo', hide);
 
 } else {
 
