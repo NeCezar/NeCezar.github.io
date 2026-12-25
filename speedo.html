@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>WaterFall RP — Speedometer</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -21,15 +22,16 @@ html, body {
 
 body {
     font-family: 'Rajdhani', sans-serif;
-    user-select: none;
     -webkit-font-smoothing: antialiased;
+    user-select: none;
 }
 
 #stage {
     position: fixed;
     left: 50%;
-    bottom: 38px;
-    transform: translateX(-50%) translateY(20px);
+    bottom: 25px;
+    transform: translateX(-50%) translateY(15px);
+    transform-origin: center bottom;
     opacity: 0;
     transition: opacity .3s ease, transform .3s ease;
     pointer-events: none;
@@ -42,16 +44,16 @@ body {
 
 #panel {
     position: relative;
-    width: 440px;
-    padding: 16px 22px 14px;
+    width: 260px;
+    padding: 12px 17px 12px;
+    border-radius: 12px;
     background: linear-gradient(
-        135deg,
-        rgba(12, 19, 25, .92),
-        rgba(8, 14, 19, .84)
+        145deg,
+        rgba(10,17,23,.88),
+        rgba(7,12,17,.78)
     );
-    border: 1px solid rgba(112, 220, 235, .13);
-    border-radius: 9px;
-    box-shadow: 0 8px 35px rgba(0,0,0,.35);
+    border: 1px solid rgba(112,220,235,.10);
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
     overflow: hidden;
 }
 
@@ -59,122 +61,85 @@ body {
     content: "";
     position: absolute;
     top: 0;
-    left: 20px;
-    right: 20px;
-    height: 2px;
+    left: 55px;
+    right: 55px;
+    height: 1px;
     background: linear-gradient(
         90deg,
         transparent,
-        #39d9df,
-        #78f3dc,
+        rgba(90,225,230,.65),
         transparent
     );
-    box-shadow: 0 0 12px rgba(57,217,223,.5);
-}
-
-#top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 5px;
 }
 
 #brand {
-    font-size: 11px;
+    text-align: center;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: rgba(165, 218, 222, .5);
+    color: rgba(153,215,220,.45);
+    margin-bottom: 3px;
 }
 
-#vehicle {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,.28);
+#gaugeWrap {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 0 auto;
 }
 
-#main {
+#gauge {
+    width: 210px;
+    height: 210px;
+    overflow: visible;
+}
+
+#readout {
+    position: absolute;
+    inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    height: 90px;
-}
-
-#speedSection {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
+    justify-content: center;
+    padding-top: 5px;
 }
 
 #speedVal {
     font-family: 'Orbitron', monospace;
-    font-size: 68px;
-    font-weight: 700;
+    font-size: 46px;
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -4px;
-    color: #eaffff;
+    letter-spacing: -2px;
+    color: #e8ffff;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 22px rgba(56,224,226,.2);
-    min-width: 135px;
+    text-shadow: 0 0 18px rgba(75,220,230,.24);
 }
 
 #unit {
-    font-size: 13px;
+    margin-top: 7px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
-    color: #65d9dc;
+    letter-spacing: 3px;
+    color: rgba(104,222,225,.7);
+    padding-left: 3px;
 }
 
-#side {
+#fuelrow {
     display: flex;
     align-items: center;
-    gap: 18px;
-}
-
-.stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-}
-
-.statValue {
-    font-family: 'Orbitron', monospace;
-    font-size: 18px;
-    font-weight: 600;
-    color: rgba(228,248,248,.9);
-}
-
-.statLabel {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: rgba(157,198,201,.45);
-}
-
-.separator {
-    width: 1px;
-    height: 39px;
-    background: rgba(255,255,255,.09);
-}
-
-#bottom {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 9px;
+    gap: 9px;
+    margin-top: 1px;
 }
 
 #fuelIcon {
-    width: 16px;
-    height: 16px;
     flex-shrink: 0;
 }
 
 #fuelbar {
     flex: 1;
     height: 4px;
-    background: rgba(255,255,255,.1);
     border-radius: 5px;
+    background: rgba(255,255,255,.09);
     overflow: hidden;
 }
 
@@ -182,74 +147,123 @@ body {
     height: 100%;
     width: 0%;
     border-radius: 5px;
-    background: linear-gradient(90deg,#35cbd4,#77f0d0);
-    box-shadow: 0 0 10px rgba(53,203,212,.45);
+    background: linear-gradient(90deg,#35cbd4,#82e9dc);
+    box-shadow: 0 0 9px rgba(53,203,212,.4);
     transition: width .25s ease, background .25s ease;
 }
 
 #fuelFill.warn {
-    background: #e9b65b;
+    background: #e8b65b;
 }
 
 #fuelFill.low {
     background: #ed5968;
-    animation: pulse 1s infinite;
+    animation: fuelpulse 1s ease-in-out infinite;
 }
 
-#fuelVal {
-    width: 36px;
-    text-align: right;
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-    color: rgba(210,240,240,.7);
-}
-
-#indicators {
-    display: flex;
-    gap: 7px;
-    margin-top: 12px;
-}
-
-.indicator {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    flex: 1;
-    height: 27px;
-    border-radius: 4px;
-    background: rgba(255,255,255,.035);
-    border: 1px solid rgba(255,255,255,.035);
-    color: rgba(255,255,255,.25);
-    transition: .2s;
-}
-
-.indicator b {
-    font-family: 'Orbitron', monospace;
-    font-size: 11px;
-}
-
-.indicator span {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.indicator.on {
-    color: #62e2df;
-    background: rgba(57,217,223,.09);
-    border-color: rgba(57,217,223,.22);
-    box-shadow: 0 0 12px rgba(57,217,223,.06);
-}
-
-@keyframes pulse {
+@keyframes fuelpulse {
     50% { opacity: .4; }
 }
 
-@media(max-width: 600px) {
-    #panel {
-        transform: scale(.85);
-        transform-origin: bottom center;
+#fuelVal {
+    width: 34px;
+    text-align: right;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    color: rgba(205,240,240,.75);
+}
+
+#leds {
+    display: flex;
+    gap: 7px;
+    margin-top: 11px;
+}
+
+.led {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 25px;
+    border-radius: 5px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.045);
+    transition: .2s;
+}
+
+.led b {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,.25);
+}
+
+.led i {
+    font-style: normal;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.3);
+}
+
+.led.on {
+    background: rgba(57,217,223,.08);
+    border-color: rgba(57,217,223,.22);
+}
+
+.led.on b {
+    color: #62e2df;
+    text-shadow: 0 0 9px rgba(57,217,223,.6);
+}
+
+.led.on i {
+    color: rgba(160,230,225,.8);
+}
+
+/* SVG */
+
+svg circle {
+    fill: none;
+}
+
+#track {
+    stroke: rgba(255,255,255,.075);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+#arcFg {
+    stroke: url(#gradSpeed);
+    stroke-width: 7;
+    stroke-linecap: round;
+    filter: url(#glow);
+}
+
+.tick {
+    stroke: rgba(255,255,255,.19);
+    stroke-width: 1.4;
+}
+
+.tick.major {
+    stroke: rgba(140,225,225,.65);
+    stroke-width: 2;
+}
+
+.ticklbl {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    fill: rgba(190,235,235,.58);
+}
+
+@media(max-width: 800px) {
+    #stage {
+        bottom: 18px;
+        transform: translateX(-50%) scale(.85) translateY(15px);
+    }
+
+    #stage.on {
+        transform: translateX(-50%) scale(.85) translateY(0);
     }
 }
 </style>
@@ -258,48 +272,71 @@ body {
 <body>
 
 <div id="stage">
+
     <div id="panel">
 
-        <div id="top">
-            <div id="brand">WATERFALL RP</div>
-            <div id="vehicle">VEHICLE SYSTEM</div>
-        </div>
+        <div id="brand">WATERFALL RP</div>
 
-        <div id="main">
+        <div id="gaugeWrap">
 
-            <div id="speedSection">
-                <div id="speedVal">000</div>
-                <div id="unit">KM/H</div>
+            <svg id="gauge" viewBox="0 0 210 210">
+
+                <defs>
+
+                    <linearGradient id="gradSpeed"
+                        x1="0" y1="0" x2="1" y2="1">
+
+                        <stop offset="0" stop-color="#55dce0"/>
+                        <stop offset=".55" stop-color="#8af0dc"/>
+                        <stop offset="1" stop-color="#d0ffff"/>
+
+                    </linearGradient>
+
+                    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+
+                        <feGaussianBlur stdDeviation="3" result="blur"/>
+
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+
+                    </filter>
+
+                </defs>
+
+                <circle id="track"
+                    cx="105" cy="105" r="77"
+                    transform="rotate(135 105 105)"/>
+
+                <g id="ticks"></g>
+
+                <circle id="arcFg"
+                    cx="105" cy="105" r="77"
+                    transform="rotate(135 105 105)"/>
+
+            </svg>
+
+            <div id="readout">
+                <div id="speedVal">0</div>
+                <div id="unit">КМ/Ч</div>
             </div>
 
-            <div id="side">
-
-                <div class="separator"></div>
-
-                <div class="stat">
-                    <div class="statValue" id="engineValue">OFF</div>
-                    <div class="statLabel">ENGINE</div>
-                </div>
-
-                <div class="separator"></div>
-
-                <div class="stat">
-                    <div class="statValue" id="lightValue">OFF</div>
-                    <div class="statLabel">LIGHTS</div>
-                </div>
-
-            </div>
         </div>
 
-        <div id="bottom">
+        <div id="fuelrow">
 
-            <svg id="fuelIcon" viewBox="0 0 24 24" fill="none">
+            <svg id="fuelIcon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+
                 <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"
-                    stroke="#65d9dc" stroke-width="1.6"/>
+                    stroke="#76dfe0" stroke-width="1.6"/>
+
                 <path d="M4 21h12M8 7h4v5H8z"
-                    stroke="#65d9dc" stroke-width="1.5"/>
+                    stroke="#76dfe0" stroke-width="1.5"/>
+
                 <path d="M15 8h2l2 3v7a2 2 0 0 0 4 0v-7l-3-4"
-                    stroke="#65d9dc" stroke-width="1.5"/>
+                    stroke="#76dfe0" stroke-width="1.5"/>
+
             </svg>
 
             <div id="fuelbar">
@@ -310,41 +347,107 @@ body {
 
         </div>
 
-        <div id="indicators">
+        <div id="leds">
 
-            <div class="indicator" id="ledE">
+            <div class="led" id="ledE">
                 <b>E</b>
-                <span>ДВИГАТЕЛЬ</span>
+                <i>ДВИГАТЕЛЬ</i>
             </div>
 
-            <div class="indicator" id="ledL">
+            <div class="led" id="ledL">
                 <b>L</b>
-                <span>ФАРЫ</span>
+                <i>ФАРЫ</i>
             </div>
 
         </div>
 
     </div>
+
 </div>
 
 <script>
 (function() {
+
 "use strict";
 
 var $ = function(id) {
     return document.getElementById(id);
 };
 
+var MAX_SPEED = 240;
+var SWEEP = 240;
+var CX = 105;
+var CY = 105;
+var R = 77;
+
+var C = 2 * Math.PI * R;
+var ARC = C * (SWEEP / 360);
+
 var stage = $('stage');
 var speedVal = $('speedVal');
 var fuelFill = $('fuelFill');
 var fuelVal = $('fuelVal');
 
-var engineValue = $('engineValue');
-var lightValue = $('lightValue');
-
 var ledE = $('ledE');
 var ledL = $('ledL');
+
+var arcFg = $('arcFg');
+var track = $('track');
+var ticks = $('ticks');
+
+track.setAttribute('stroke-dasharray', ARC + ' ' + C);
+arcFg.setAttribute('stroke-dasharray', ARC + ' ' + C);
+arcFg.setAttribute('stroke-dashoffset', ARC);
+
+
+/* Риски и цифры */
+
+var NS = 'http://www.w3.org/2000/svg';
+
+for(var d = 0; d <= SWEEP; d += 5) {
+
+    var major = (d % 20 === 0);
+    var labeled = (d % 40 === 0);
+
+    var a = d * Math.PI / 180;
+
+    var r1 = 94;
+    var r0 = 94 - (major ? 9 : 5);
+
+    var line = document.createElementNS(NS, 'line');
+
+    line.setAttribute('x1', CX + r0 * Math.cos(a));
+    line.setAttribute('y1', CY + r0 * Math.sin(a));
+
+    line.setAttribute('x2', CX + r1 * Math.cos(a));
+    line.setAttribute('y2', CY + r1 * Math.sin(a));
+
+    line.setAttribute('class', major ? 'tick major' : 'tick');
+
+    ticks.appendChild(line);
+
+    if(labeled) {
+
+        var value = Math.round(d / SWEEP * MAX_SPEED);
+
+        var text = document.createElementNS(NS, 'text');
+
+        text.setAttribute('x', CX + 69 * Math.cos(a));
+        text.setAttribute('y', CY + 69 * Math.sin(a) + 3);
+
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('class', 'ticklbl');
+
+        text.textContent = value;
+
+        ticks.appendChild(text);
+    }
+}
+
+ticks.setAttribute('transform', 'rotate(135 ' + CX + ' ' + CY + ')');
+
+
+/* Состояние */
 
 var target = {
     speed: 0,
@@ -353,11 +456,15 @@ var target = {
     lights: 0
 };
 
-var displaySpeed = 0;
+var disp = {
+    speed: 0
+};
+
 
 function update(speed, fuel, engine, lights) {
 
     target.speed = Math.max(0, +speed || 0);
+
     target.fuel = Math.max(0, Math.min(100, +fuel || 0));
 
     target.engine = engine ? 1 : 0;
@@ -366,35 +473,46 @@ function update(speed, fuel, engine, lights) {
     stage.classList.add('on');
 }
 
+
 function show() {
     stage.classList.add('on');
 }
+
 
 function hide() {
     stage.classList.remove('on');
 }
 
+
+/* Плавный рендер */
+
 function render() {
 
-    displaySpeed += (target.speed - displaySpeed) * 0.18;
+    disp.speed += (target.speed - disp.speed) * 0.16;
 
-    if(Math.abs(target.speed - displaySpeed) < 0.05) {
-        displaySpeed = target.speed;
+    if(Math.abs(target.speed - disp.speed) < 0.05) {
+        disp.speed = target.speed;
     }
 
-    speedVal.textContent = Math.round(displaySpeed)
-        .toString()
-        .padStart(3, '0');
+    var frac = Math.max(
+        0,
+        Math.min(1, disp.speed / MAX_SPEED)
+    );
+
+    arcFg.setAttribute(
+        'stroke-dashoffset',
+        ARC * (1 - frac)
+    );
+
+    speedVal.textContent = Math.round(disp.speed);
 
     fuelFill.style.width = target.fuel + '%';
+
     fuelVal.textContent = Math.round(target.fuel) + '%';
 
     fuelFill.className =
         target.fuel <= 15 ? 'low' :
         target.fuel <= 35 ? 'warn' : '';
-
-    engineValue.textContent = target.engine ? 'ON' : 'OFF';
-    lightValue.textContent = target.lights ? 'ON' : 'OFF';
 
     ledE.classList.toggle('on', !!target.engine);
     ledL.classList.toggle('on', !!target.lights);
@@ -404,27 +522,41 @@ function render() {
 
 requestAnimationFrame(render);
 
+
+/* CEF */
+
 if(window.cef && typeof cef.on === 'function') {
 
     cef.on('updateSpeedo', function(speed, fuel, engine, lights) {
 
         if(typeof speed === 'string') {
+
             var p = speed.split(/\s+/);
+
             update(p[0], p[1], p[2], p[3]);
+
             return;
         }
 
         update(speed, fuel, engine, lights);
     });
 
-    cef.on('showSpeedo', show);
-    cef.on('hideSpeedo', hide);
+    cef.on('showSpeedo', function() {
+        show();
+    });
+
+    cef.on('hideSpeedo', function() {
+        hide();
+    });
 
 } else {
+
+    /* Демо-режим */
 
     var t = 0;
 
     setInterval(function() {
+
         t += 0.12;
 
         update(
@@ -433,6 +565,7 @@ if(window.cef && typeof cef.on === 'function') {
             1,
             Math.sin(t * 0.8) > 0 ? 1 : 0
         );
+
     }, 180);
 }
 
