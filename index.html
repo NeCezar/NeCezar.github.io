@@ -1,159 +1,368 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WaterFall RolePlay | CEF HUD</title>
+<title>WaterFall RolePlay | HUD</title>
+
 <style>
-:root{--cyan:#35d4f2;--white:#f1faff;--glass:rgba(4,43,70,.56);--edge:rgba(70,210,246,.65)}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-body{font-family:"Segoe UI",Arial,sans-serif;color:var(--white);user-select:none}
-.hud{position:relative;width:100vw;height:100vh;pointer-events:none}
-
-/* ===== ПРАВЫЙ БЛОК: ПАРАЛЛЕЛОГРАММ ===== */
-.right{
-  position:absolute;top:2.7%;right:2%;
-  width:min(19vw,292px);min-width:230px;
-  --money-h:42px;
-  filter:drop-shadow(0 0 14px rgba(53,212,242,.22));
+:root {
+    --wf-cyan: #62dff5;
+    --wf-white: #f3fbff;
+    --wf-icon: rgba(235, 249, 255, .92);
 }
-.right::before{
-  content:'';position:absolute;inset:0;z-index:0;
-  background:rgba(65,211,247,.55);
-  clip-path:polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
-}
-.right::after{
-  content:'';position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,
-    rgba(2,20,36,.94) 0,
-    rgba(2,20,36,.94) calc(var(--money-h) - 1px),
-    rgba(53,212,242,.60) calc(var(--money-h) - 1px),
-    rgba(53,212,242,.60) var(--money-h),
-    rgba(4,43,70,.78) var(--money-h),
-    rgba(9,74,105,.55) 100%
-  );
-  clip-path:polygon(21px 1px, calc(100% - 1px) 1px, calc(100% - 21px) calc(100% - 1px), 1px calc(100% - 1px));
-  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
-}
-.right > *{position:relative;z-index:2}
 
-.money{
-  display:flex;align-items:center;justify-content:flex-start;gap:9px;
-  height:var(--money-h);
-  padding:0 20px 0 26px;
-  margin:0;
-  font-size:clamp(18px,1.65vw,25px);font-weight:850;letter-spacing:.6px;color:#eefaff;
-  text-shadow:0 2px 0 #07536a;
+* {
+    box-sizing: border-box;
 }
-.ruble{display:inline-flex;align-items:center;justify-content:center;font-size:1.2em;font-weight:900;line-height:1;color:#7ff0ff;text-shadow:0 0 10px rgba(53,212,242,.9),0 1px 0 #07536a;margin-right:1px}
 
-/* Статы */
-.stats{padding:10px 22px 10px 26px;display:flex;flex-direction:column;align-items:stretch;gap:4px}
-.stat{
-  display:grid;
-  grid-template-columns:22px minmax(58px,1fr) 24px;
-  align-items:center;gap:7px;
-  margin:0;
-  justify-content:start;
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
 }
-.icon{font-size:17px;text-align:left;line-height:1;filter:brightness(0) invert(0.82) sepia(1) saturate(4) hue-rotate(150deg) brightness(1.15)}
-.bar{height:10px;border-radius:99px;padding:1px;background:rgba(0,22,39,.62);border:1px solid rgba(165,225,241,.28);overflow:hidden}
-.fill{height:100%;border-radius:99px;transition:width .2s ease}
-.health{background:linear-gradient(90deg,#b5dce9,#e4f7ff)}.hunger{background:linear-gradient(90deg,#b5dce9,#e4f7ff)}
-.value{text-align:right;font-size:11px;font-weight:750;color:#effaff}
 
-/* ===== ЛОГО ===== */
-.brand{position:absolute;right:0.8%;bottom:2%;display:block}
-.logo{width:clamp(140px,12.5vw,190px);height:auto;display:block;filter:drop-shadow(0 3px 8px rgba(0,25,45,.25))}
-
-/* ===== ID ===== */
-.player{
-  position:absolute;left:7%;bottom:2%;
-  transform:translateX(-25%);
-  display:flex;align-items:center;gap:6px;
-  padding:4px 8px;border:1px solid rgba(65,207,245,.38);border-radius:7px;
-  background:rgba(4,43,70,.45);font-size:11px;color:#d4f3fc;
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--wf-white);
+    user-select: none;
 }
-.player-icon{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(180,234,249,.6);color:#e7f6fc;font-size:10px}
-.player strong{color:white}
 
-@media(max-width:700px){
-  .right{min-width:0;width:34vw;right:2%;--money-h:36px}
-  .money{padding:0 16px 0 22px}
-  .stats{padding:7px 16px 7px 20px}
-  .stat{grid-template-columns:18px minmax(40px,1fr) 22px;gap:5px}
-  .value{font-size:10px}
-  .brand{right:0.8%;bottom:1.5%}
-  .logo{width:clamp(110px,20vw,150px)}
-  .player{left:6%;bottom:1.5%}
+.wf-hud {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* =====================================
+   ДЕНЬГИ И ПОКАЗАТЕЛИ
+===================================== */
+
+.wf-status {
+    position: absolute;
+    top: 3%;
+    right: 2.2%;
+    width: 205px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .35));
+}
+
+/* Деньги */
+
+.wf-money {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 34px;
+    padding: 0 2px 8px;
+
+    border-bottom: 1px solid rgba(220, 244, 255, .42);
+}
+
+.wf-ruble {
+    color: var(--wf-cyan);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 0 9px rgba(84, 217, 242, .5);
+}
+
+.wf-money-value {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: .3px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .75);
+}
+
+/* =====================================
+   ПОКАЗАТЕЛИ
+===================================== */
+
+.wf-vitals {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 11px;
+}
+
+.wf-vital {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.wf-vital-icon {
+    width: 15px;
+    height: 16px;
+    flex: 0 0 15px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--wf-icon);
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .8));
+}
+
+.wf-vital-icon svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
+
+/* Полосы */
+
+.wf-bar {
+    position: relative;
+    width: 145px;
+    height: 5px;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    /* Светлая полупрозрачная основа вместо чёрной */
+    background: rgba(230, 246, 255, .35);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+
+.wf-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #36b9d5,
+        #a0f1ff
+    );
+
+    box-shadow: 0 0 8px rgba(84, 217, 242, .5);
+    transition: width .22s ease;
+}
+
+.wf-fill.wf-low {
+    background: linear-gradient(90deg, #d49a55, #ffe0a6);
+    box-shadow: 0 0 7px rgba(255, 202, 125, .35);
+}
+
+/* =====================================
+   ID ИГРОКА — БЕЗ ИЗМЕНЕНИЙ
+===================================== */
+
+.wf-player {
+    position: absolute;
+    left: 7%;
+    bottom: 2%;
+    transform: translateX(-25%);
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 8px;
+
+    border: 1px solid rgba(220, 244, 255, .42);
+    border-radius: 7px;
+    background: rgba(230, 246, 255, .10);
+
+    font-size: 11px;
+    color: rgba(243, 251, 255, .92);
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .65);
+}
+
+.wf-player-icon {
+    width: 18px;
+    height: 18px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(98, 223, 245, .65);
+    border-radius: 50%;
+
+    color: #a0f1ff;
+    font-size: 10px;
+
+    background: rgba(98, 223, 245, .12);
+}
+
+.wf-player strong {
+    color: #ffffff;
+    font-weight: 800;
+}
+/* =====================================
+   АДАПТИВНОСТЬ
+===================================== */
+
+@media (max-width: 700px) {
+    .wf-status {
+        top: 2%;
+        right: 2%;
+        width: 175px;
+    }
+
+    .wf-money-value {
+        font-size: 18px;
+    }
+
+    .wf-bar {
+        width: 120px;
+    }
 }
 </style>
 </head>
+
 <body>
-<div class="hud">
-  <aside class="right">
-    <!-- Обнулено -->
-    <div class="money"><span class="ruble">₽</span><span id="money">0</span></div>
-    
-    <div class="stats">
-      <!-- Обнулено -->
-      <div class="stat"><span class="icon">♥</span><div class="bar"><div class="fill health" id="health-fill" style="width:0%"></div></div><span class="value" id="health-value">0</span></div>
-      <div class="stat"><span class="icon">🍗</span><div class="bar"><div class="fill hunger" id="hunger-fill" style="width:0%"></div></div><span class="value" id="hunger-value">0</span></div>
+
+<div class="wf-hud">
+
+    <aside class="wf-status">
+
+        <div class="wf-money">
+            <span class="wf-ruble">₽</span>
+            <span class="wf-money-value" id="money">0</span>
+        </div>
+
+        <div class="wf-vitals">
+
+            <!-- Здоровье -->
+            <div class="wf-vital">
+                <span class="wf-vital-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.8 4.8C18.9 2.8 15.7 2.8 13.8 4.8L12 6.6L10.2 4.8C8.3 2.8 5.1 2.8 3.2 4.8C1.2 6.8 1.3 10 3.2 12L12 20.5L20.8 12C22.7 10 22.8 6.8 20.8 4.8Z"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </span>
+
+                <div class="wf-bar">
+                    <div class="wf-fill" id="health-fill"></div>
+                </div>
+            </div>
+
+            <!-- Голод: вилка и ложка -->
+            <div class="wf-vital">
+                <span class="wf-vital-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <!-- Вилка -->
+                        <path d="M5 2.5V8.2
+                                 M8 2.5V8.2
+                                 M11 2.5V8.2
+                                 M5 8.2C5 10 6.3 11.2 8 11.2
+                                 C9.7 11.2 11 10 11 8.2
+                                 M8 11.2V21.5"
+                              stroke="currentColor"
+                              stroke-width="1.65"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                        <!-- Ложка -->
+                        <path d="M17 2.5
+                                 C14.9 2.5 13.8 5.2 13.8 7.8
+                                 C13.8 10.1 15.1 11.5 17 11.5
+                                 C18.9 11.5 20.2 10.1 20.2 7.8
+                                 C20.2 5.2 19.1 2.5 17 2.5Z
+                                 M17 11.5V21.5"
+                              stroke="currentColor"
+                              stroke-width="1.65"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </span>
+
+                <div class="wf-bar">
+                    <div class="wf-fill" id="hunger-fill"></div>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- ID игрока -->
+    <div class="wf-player">
+        <span class="wf-player-icon">●</span>
+        <span>ID игрока: <strong id="player-id">0</strong></span>
     </div>
-  </aside>
 
-  <section class="brand">
-    <img class="logo" src="assets/waterfall-logo.png" alt="WaterFall RolePlay">
-  </section>
-
-  <!-- Обнулено -->
-  <div class="player"><span class="player-icon">●</span><span>ID игрока: <strong id="player-id">0</strong></span></div>
 </div>
 
 <script>
-  const $ = id => document.getElementById(id);
+const wf$ = id => document.getElementById(id);
 
-  // Функции обновления интерфейса
-  function setBar(name, value) {
-      // Защита от NaN и строк с плавающей точкой
-      const parsed = parseFloat(value) || 0;
-      const n = Math.max(0, Math.min(100, parsed));
-      
-      $(`${name}-fill`).style.width = n + '%';
-      $(`${name}-value`).textContent = Math.round(n);
-  }
-  
-  function setHealth(v) { setBar('health', v); }
-  function setHunger(v) { setBar('hunger', v); }
-  
-  function setMoney(value) {
-      const n = Math.max(0, Math.floor(Number(value) || 0));
-      // Убрал padStart(6, '0'), чтобы ноль выглядел как "0", а не "000000"
-      $('money').textContent = n.toLocaleString('ru-RU').replace(/\s/g, ' ');
-  }
-  
-  function setPlayerId(value) { 
-      $('player-id').textContent = String(value || 0); 
-  }
+function wfSetBar(name, value) {
+    const parsed = Number.parseFloat(value);
+    const number = Number.isFinite(parsed) ? parsed : 0;
+    const n = Math.max(0, Math.min(100, number));
 
-  // Экспорт в window
-  window.setHealth = setHealth;
-  window.setHunger = setHunger;
-  window.setMoney = setMoney;
-  window.setPlayerId = setPlayerId;
+    const fill = wf$(`${name}-fill`);
 
-  // === БЛОК ИНТЕГРАЦИИ С CEF ===
-  if (typeof cef !== 'undefined' && cef.on) {
-      cef.on('updateMoney', (money) => setMoney(money));
-      cef.on('updateHealth', (health) => setHealth(health));
-      cef.on('updateHunger', (hunger) => setHunger(hunger));
-      cef.on('updateId', (id) => setPlayerId(id));
-      
-      setTimeout(() => {
-          if (cef.emit) cef.emit('cefReady', '');
-      }, 100);
-  }
+    if (!fill) return;
+
+    fill.style.width = n + '%';
+    fill.classList.toggle('wf-low', n <= 20);
+}
+
+function setHealth(value) {
+    wfSetBar('health', value);
+}
+
+function setHunger(value) {
+    wfSetBar('hunger', value);
+}
+
+function setMoney(value) {
+    const parsed = Number(value);
+
+    const number = Number.isFinite(parsed)
+        ? Math.max(0, Math.floor(parsed))
+        : 0;
+
+    wf$('money').textContent =
+        number.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+}
+
+function setPlayerId(value) {
+    wf$('player-id').textContent = String(value ?? 0);
+}
+
+window.setHealth = setHealth;
+window.setHunger = setHunger;
+window.setMoney = setMoney;
+window.setPlayerId = setPlayerId;
+
+/* CEF */
+
+if (typeof cef !== 'undefined' && cef.on) {
+    cef.on('updateMoney', money => setMoney(money));
+    cef.on('updateHealth', health => setHealth(health));
+    cef.on('updateHunger', hunger => setHunger(hunger));
+    cef.on('updateId', id => setPlayerId(id));
+
+    setTimeout(() => {
+        if (cef.emit) cef.emit('cefReady', '');
+    }, 100);
+}
 </script>
+
 </body>
 </html>
