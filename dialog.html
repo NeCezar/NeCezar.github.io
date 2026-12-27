@@ -750,6 +750,7 @@ const WFDialog = (() => {
 
     if (typeof cef !== 'undefined' && cef.on) {
         cef.on('wf:dialog:open', (id, type, caption, text, btn1, btn2) => {
+            console.log('[WF DIALOG] OPEN EVENT:', id, type, caption, text, btn1, btn2);
             open(id, type, caption, text, btn1, btn2);
         });
 
