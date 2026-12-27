@@ -129,23 +129,31 @@ body {
     align-items: center;
     justify-content: center;
 
+    width: 190px;
+    max-width: 100%;
     margin-top: 11px;
-    padding: 3px 9px;
 
-    border-radius: 6px;
-    background: rgba(5, 18, 24, .72);
-    border: 1px solid rgba(160, 225, 230, .16);
+    padding: 0;
+    background: transparent;
+    border: none;
 }
 
 #mileageVal {
+    display: block;
+    width: 100%;
+
     color: #e7ffff;
     font-family: 'Orbitron', monospace;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: .5px;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
 
-    text-shadow: 0 1px 3px rgba(0,0,0,.8);
+    text-shadow:
+        0 1px 3px rgba(0,0,0,.95),
+        0 0 6px rgba(0,0,0,.7);
 }
 
 /* ПОЛОСКИ СОСТОЯНИЯ */
@@ -246,7 +254,7 @@ body {
         0 0 5px rgba(0,0,0,.7);
 }
 
-/* ИНДИКАТОРЫ ТРАНСПОРТА */
+/* ИКОНКИ ТРАНСПОРТА */
 
 #vehicleStatus {
     position: absolute;
@@ -258,7 +266,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 7px;
+    gap: 17px;
 
     width: 230px;
     z-index: 10;
@@ -268,24 +276,23 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
 
-    min-width: 62px;
-    height: 25px;
-    padding: 3px 7px;
+    width: 24px;
+    height: 24px;
 
-    background: rgba(5, 18, 24, .88);
-    border: 1px solid rgba(180, 225, 230, .16);
-    border-radius: 7px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
 
     color: rgba(210, 225, 230, .38);
-    transition: .2s ease;
+    transition: color .2s ease, filter .2s ease;
 }
 
 .vehicle-indicator svg {
     display: block;
-    width: 15px;
-    height: 15px;
+    width: 21px;
+    height: 21px;
     flex-shrink: 0;
 
     stroke: currentColor;
@@ -295,19 +302,9 @@ body {
     stroke-linejoin: round;
 }
 
-.vehicle-indicator span {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .5px;
-    color: currentColor;
-}
-
 .vehicle-indicator.active {
     color: #70e1d4;
-    background: rgba(35, 145, 140, .16);
-    border-color: rgba(90, 220, 205, .32);
-
-    box-shadow: 0 0 9px rgba(60, 200, 190, .08);
+    filter: drop-shadow(0 0 4px rgba(90, 220, 205, .35));
 }
 
 .vehicle-indicator.inactive {
@@ -316,8 +313,7 @@ body {
 
 .vehicle-indicator.warning {
     color: #efb75f;
-    background: rgba(200, 145, 50, .12);
-    border-color: rgba(230, 175, 80, .3);
+    filter: drop-shadow(0 0 4px rgba(230, 175, 80, .3));
 }
 
 /* SVG ЦИФЕРБЛАТА */
@@ -468,11 +464,11 @@ svg circle {
 
         </div>
 
-        <!-- СОСТОЯНИЕ ТРАНСПОРТА -->
+        <!-- ИКОНКИ СОСТОЯНИЯ ТРАНСПОРТА -->
 
         <div id="vehicleStatus">
 
-            <!-- Двигатель -->
+            <!-- ДВИГАТЕЛЬ -->
 
             <div class="vehicle-indicator inactive" id="engineIndicator">
                 <svg viewBox="0 0 24 24">
@@ -482,22 +478,24 @@ svg circle {
                     <path d="M9 12l2 2-2 2"/>
                     <path d="M14 12l-2 2 2 2"/>
                 </svg>
-                <span>МОТОР</span>
             </div>
 
-            <!-- Двери -->
+            <!-- АВТОМОБИЛЬ / ОТКРЫТАЯ ДВЕРЬ -->
 
             <div class="vehicle-indicator inactive" id="doorIndicator">
                 <svg viewBox="0 0 24 24">
-                    <path d="M5 21V5l12-2v18"/>
-                    <path d="M5 21h14"/>
-                    <path d="M14 12h.01"/>
-                    <path d="M17 3l3 2v14"/>
+                    <path d="M3 14l1.5-5a2 2 0 0 1 1.9-1.4h10.2a2 2 0 0 1 1.9 1.4L20 14"/>
+                    <path d="M3 14h18v5H3z"/>
+                    <path d="M6 19v2M18 19v2"/>
+                    <path d="M6 14l1.5-3h9L18 14"/>
+                    <path d="M18 9l3-3 1.5 1.5L20 11"/>
+                    <path d="M20 11l-2 2"/>
+                    <circle cx="7" cy="16.5" r=".8"/>
+                    <circle cx="17" cy="16.5" r=".8"/>
                 </svg>
-                <span>ДВЕРИ</span>
             </div>
 
-            <!-- Фары -->
+            <!-- ФАРЫ -->
 
             <div class="vehicle-indicator inactive" id="lightsIndicator">
                 <svg viewBox="0 0 24 24">
@@ -506,7 +504,6 @@ svg circle {
                     <path d="M19 12h4"/>
                     <path d="M19 16l3 1"/>
                 </svg>
-                <span>ФАРЫ</span>
             </div>
 
         </div>
@@ -797,7 +794,7 @@ if(window.cef && typeof cef.on === 'function') {
 
         if(typeof speed === 'string') {
 
-            var p = speed.split(/\s+/);
+            var p = speed.trim().split(/\s+/);
 
             update(
                 p[0],
