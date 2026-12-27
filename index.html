@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WaterFall RolePlay | HUD</title>
 
@@ -55,8 +55,6 @@ body {
 
     filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .35));
 }
-
-/* Деньги */
 
 .wf-money {
     display: flex;
@@ -124,8 +122,6 @@ body {
     height: 15px;
 }
 
-/* Полосы */
-
 .wf-bar {
     position: relative;
     width: 145px;
@@ -134,7 +130,6 @@ body {
     overflow: hidden;
     border-radius: 10px;
 
-    /* Светлая полупрозрачная основа вместо чёрной */
     background: rgba(230, 246, 255, .35);
     box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
 }
@@ -144,11 +139,7 @@ body {
     height: 100%;
     border-radius: inherit;
 
-    background: linear-gradient(
-        90deg,
-        #36b9d5,
-        #a0f1ff
-    );
+    background: linear-gradient(90deg, #36b9d5, #a0f1ff);
 
     box-shadow: 0 0 8px rgba(84, 217, 242, .5);
     transition: width .22s ease;
@@ -160,7 +151,8 @@ body {
 }
 
 /* =====================================
-   ID ИГРОКА — БЕЗ ИЗМЕНЕНИЙ
+   ID + ДАТА И ВРЕМЯ
+   Позиция и размер ID сохранены
 ===================================== */
 
 .wf-player {
@@ -193,18 +185,140 @@ body {
     place-items: center;
 
     border: 1px solid rgba(98, 223, 245, .65);
-    border-radius: 50%;
+    border-radius: 5px;
 
     color: #a0f1ff;
-    font-size: 10px;
-
     background: rgba(98, 223, 245, .12);
+}
+
+.wf-player-icon svg {
+    width: 12px;
+    height: 12px;
+    display: block;
 }
 
 .wf-player strong {
     color: #ffffff;
     font-weight: 800;
 }
+
+.wf-server-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-left: 3px;
+    padding-left: 9px;
+
+    border-left: 1px solid rgba(220, 244, 255, .28);
+
+    color: rgba(243, 251, 255, .85);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.wf-time-date {
+    color: rgba(205, 226, 231, .75);
+}
+
+.wf-time-clock {
+    color: #a0f1ff;
+    font-weight: 700;
+}
+
+/* =====================================
+   АДМИНИСТРАТИВНЫЙ HUD
+===================================== */
+
+.wf-admin {
+    position: absolute;
+    top: 3%;
+    left: 2.2%;
+
+    display: none;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 190px;
+
+    padding: 11px 13px;
+
+    border: 1px solid rgba(220, 244, 255, .22);
+    border-radius: 9px;
+
+    background: rgba(30, 48, 55, .82);
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
+}
+
+.wf-admin.wf-admin-visible {
+    display: flex;
+}
+
+.wf-admin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: rgba(243, 251, 255, .9);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.wf-admin-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #91d6b2;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.wf-admin-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: #91d6b2;
+
+    box-shadow: 0 0 6px rgba(145, 214, 178, .6);
+}
+
+.wf-admin-stats {
+    display: flex;
+    gap: 8px;
+}
+
+.wf-admin-stat {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.wf-admin-label {
+    color: rgba(205, 226, 231, .68);
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .8px;
+}
+
+.wf-admin-value {
+    color: #f3fbff;
+
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
 /* =====================================
    АДАПТИВНОСТЬ
 ===================================== */
@@ -243,9 +357,7 @@ body {
             <!-- Здоровье -->
             <div class="wf-vital">
                 <span class="wf-vital-icon">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" fill="none">
                         <path d="M20.8 4.8C18.9 2.8 15.7 2.8 13.8 4.8L12 6.6L10.2 4.8C8.3 2.8 5.1 2.8 3.2 4.8C1.2 6.8 1.3 10 3.2 12L12 20.5L20.8 12C22.7 10 22.8 6.8 20.8 4.8Z"
                               stroke="currentColor"
                               stroke-width="1.8"
@@ -258,31 +370,16 @@ body {
                 </div>
             </div>
 
-            <!-- Голод: вилка и ложка -->
+            <!-- Голод -->
             <div class="wf-vital">
                 <span class="wf-vital-icon">
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <!-- Вилка -->
-                        <path d="M5 2.5V8.2
-                                 M8 2.5V8.2
-                                 M11 2.5V8.2
-                                 M5 8.2C5 10 6.3 11.2 8 11.2
-                                 C9.7 11.2 11 10 11 8.2
-                                 M8 11.2V21.5"
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 2.5V8.2 M8 2.5V8.2 M11 2.5V8.2 M5 8.2C5 10 6.3 11.2 8 11.2C9.7 11.2 11 10 11 8.2 M8 11.2V21.5"
                               stroke="currentColor"
                               stroke-width="1.65"
                               stroke-linecap="round"
                               stroke-linejoin="round"/>
-
-                        <!-- Ложка -->
-                        <path d="M17 2.5
-                                 C14.9 2.5 13.8 5.2 13.8 7.8
-                                 C13.8 10.1 15.1 11.5 17 11.5
-                                 C18.9 11.5 20.2 10.1 20.2 7.8
-                                 C20.2 5.2 19.1 2.5 17 2.5Z
-                                 M17 11.5V21.5"
+                        <path d="M17 2.5C14.9 2.5 13.8 5.2 13.8 7.8C13.8 10.1 15.1 11.5 17 11.5C18.9 11.5 20.2 10.1 20.2 7.8C20.2 5.2 19.1 2.5 17 2.5Z M17 11.5V21.5"
                               stroke="currentColor"
                               stroke-width="1.65"
                               stroke-linecap="round"
@@ -298,10 +395,54 @@ body {
         </div>
     </aside>
 
-    <!-- ID игрока -->
+    <!-- Административный интерфейс -->
+    <aside class="wf-admin" id="admin-hud">
+
+        <div class="wf-admin-heading">
+            <span>ADMINISTRATION</span>
+
+            <span class="wf-admin-status">
+                <span class="wf-admin-dot"></span>
+                ONLINE
+            </span>
+        </div>
+
+        <div class="wf-admin-stats">
+
+            <div class="wf-admin-stat">
+                <span class="wf-admin-label">REPORTS</span>
+                <span class="wf-admin-value" id="admin-reports">0</span>
+            </div>
+
+            <div class="wf-admin-stat">
+                <span class="wf-admin-label">ASKS</span>
+                <span class="wf-admin-value" id="admin-asks">0</span>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- ID игрока + время -->
     <div class="wf-player">
-        <span class="wf-player-icon">●</span>
+
+        <span class="wf-player-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4"
+                      stroke="currentColor" stroke-width="1.7"/>
+                <path d="M8 8H16 M8 12H16 M8 16H13"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"/>
+            </svg>
+        </span>
+
         <span>ID игрока: <strong id="player-id">0</strong></span>
+
+        <span class="wf-server-time">
+            <span class="wf-time-date" id="server-date">00.00.0000</span>
+            <span class="wf-time-clock" id="server-clock">00:00:00</span>
+        </span>
+
     </div>
 
 </div>
@@ -345,18 +486,80 @@ function setPlayerId(value) {
     wf$('player-id').textContent = String(value ?? 0);
 }
 
+/* =====================================
+   СЕРВЕРНОЕ ВРЕМЯ — МОСКВА
+===================================== */
+
+function updateServerTime() {
+    const now = new Date();
+
+    const date = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    }).format(now);
+
+    const time = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    }).format(now);
+
+    wf$('server-date').textContent = date;
+    wf$('server-clock').textContent = time;
+}
+
+updateServerTime();
+setInterval(updateServerTime, 1000);
+
+/* =====================================
+   АДМИНИСТРАТИВНЫЙ HUD
+===================================== */
+
+function setAdminVisible(state) {
+    wf$('admin-hud').classList.toggle(
+        'wf-admin-visible',
+        Boolean(state)
+    );
+}
+
+function setAdminReports(value) {
+    const number = Math.max(0, Math.floor(Number(value) || 0));
+    wf$('admin-reports').textContent = number;
+}
+
+function setAdminAsks(value) {
+    const number = Math.max(0, Math.floor(Number(value) || 0));
+    wf$('admin-asks').textContent = number;
+}
+
+/* Глобальные функции для CEF */
+
 window.setHealth = setHealth;
 window.setHunger = setHunger;
 window.setMoney = setMoney;
 window.setPlayerId = setPlayerId;
 
-/* CEF */
+window.setAdminVisible = setAdminVisible;
+window.setAdminReports = setAdminReports;
+window.setAdminAsks = setAdminAsks;
+
+/* =====================================
+   CEF
+===================================== */
 
 if (typeof cef !== 'undefined' && cef.on) {
     cef.on('updateMoney', money => setMoney(money));
     cef.on('updateHealth', health => setHealth(health));
     cef.on('updateHunger', hunger => setHunger(hunger));
     cef.on('updateId', id => setPlayerId(id));
+
+    cef.on('adminVisible', state => setAdminVisible(state));
+    cef.on('adminReports', count => setAdminReports(count));
+    cef.on('adminAsks', count => setAdminAsks(count));
 
     setTimeout(() => {
         if (cef.emit) cef.emit('cefReady', '');
