@@ -127,21 +127,14 @@ body {
 #mileage {
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+
     margin-top: 11px;
-
     padding: 3px 9px;
+
     border-radius: 6px;
-
-    background: rgba(5, 18, 24, .58);
-    border: 1px solid rgba(160, 225, 230, .12);
-}
-
-#mileageLabel {
-    color: rgba(170, 205, 210, .8);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    background: rgba(5, 18, 24, .72);
+    border: 1px solid rgba(160, 225, 230, .16);
 }
 
 #mileageVal {
@@ -149,6 +142,7 @@ body {
     font-family: 'Orbitron', monospace;
     font-size: 10px;
     font-weight: 700;
+    letter-spacing: .5px;
     font-variant-numeric: tabular-nums;
 
     text-shadow: 0 1px 3px rgba(0,0,0,.8);
@@ -159,7 +153,6 @@ body {
 .status-row {
     position: absolute;
     left: 50%;
-
     transform: translateX(-50%);
 
     display: flex;
@@ -258,16 +251,17 @@ body {
 #vehicleStatus {
     position: absolute;
     left: 50%;
-    bottom: -22px;
+    bottom: 52px;
 
     transform: translateX(-50%);
 
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 9px;
+    gap: 7px;
 
     width: 230px;
+    z-index: 10;
 }
 
 .vehicle-indicator {
@@ -280,8 +274,8 @@ body {
     height: 25px;
     padding: 3px 7px;
 
-    background: rgba(5, 18, 24, .72);
-    border: 1px solid rgba(180, 225, 230, .12);
+    background: rgba(5, 18, 24, .88);
+    border: 1px solid rgba(180, 225, 230, .16);
     border-radius: 7px;
 
     color: rgba(210, 225, 230, .38);
@@ -289,6 +283,7 @@ body {
 }
 
 .vehicle-indicator svg {
+    display: block;
     width: 15px;
     height: 15px;
     flex-shrink: 0;
@@ -424,8 +419,7 @@ svg circle {
                 <div id="unit">КМ/Ч</div>
 
                 <div id="mileage">
-                    <span id="mileageLabel">ПРОБЕГ</span>
-                    <span id="mileageVal">0 км</span>
+                    <span id="mileageVal">000.000 км</span>
                 </div>
             </div>
 
@@ -566,7 +560,6 @@ arcFg.setAttribute('stroke-dashoffset', ARC);
 
 /* =================================================
    РИСКИ И ЦИФРЫ
-   Текст не вращается вместе с группой.
 ================================================= */
 
 var NS = 'http://www.w3.org/2000/svg';
@@ -686,8 +679,9 @@ function hide() {
 ================================================= */
 
 function formatMileage(value) {
-    var rounded = Math.floor(Math.max(0, value));
-    return String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' км';
+    var mileage = Math.max(0, Number(value) || 0);
+
+    return mileage.toFixed(3).padStart(7, '0') + ' км';
 }
 
 
@@ -763,7 +757,7 @@ function render() {
         false
     );
 
-    /* Двери: открытое состояние выделяется предупреждением */
+    /* Двери */
 
     setIndicator(
         doorIndicator,
