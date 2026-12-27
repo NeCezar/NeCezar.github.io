@@ -27,23 +27,20 @@ body {
     user-select: none;
 }
 
-/* Позиционирование */
+/* ОСНОВНОЙ БЛОК */
 
 #stage {
     position: fixed;
     right: 25px;
     bottom: 0;
-    left: auto;
-
-    width: 230px;
-    height: 230px;
+    width: 260px;
+    height: 275px;
 
     transform: translateY(10px);
     transform-origin: right bottom;
 
     opacity: 0;
     transition: opacity .25s ease, transform .25s ease;
-
     pointer-events: none;
 }
 
@@ -52,52 +49,41 @@ body {
     transform: translateY(0);
 }
 
-/* Прозрачная панель */
-
 #panel {
     position: absolute;
     left: 50%;
     bottom: 0;
 
-    width: 230px;
-    height: 230px;
+    width: 260px;
+    height: 275px;
 
     transform: translateX(-50%);
-
-    padding: 0;
     background: transparent;
     border: none;
-    border-radius: 0;
-    box-shadow: none;
     overflow: visible;
 }
 
-#panel::before,
-#brand {
-    display: none;
-}
-
-/* Циферблат */
+/* ЦИФЕРБЛАТ */
 
 #gaugeWrap {
     position: absolute;
     left: 50%;
-    bottom: 17px;
+    bottom: 37px;
 
-    width: 198px;
-    height: 198px;
+    width: 220px;
+    height: 220px;
 
     transform: translateX(-50%);
 }
 
 #gauge {
     display: block;
-    width: 198px;
-    height: 198px;
+    width: 220px;
+    height: 220px;
     overflow: visible;
 }
 
-/* Скорость */
+/* СКОРОСТЬ */
 
 #readout {
     position: absolute;
@@ -113,31 +99,62 @@ body {
 
 #speedVal {
     font-family: 'Orbitron', monospace;
-    font-size: 45px;
+    font-size: 49px;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -2px;
 
-    color: #eaffff;
+    color: #f0ffff;
     font-variant-numeric: tabular-nums;
 
     text-shadow:
-        0 0 10px rgba(75,220,230,.35),
-        0 0 24px rgba(75,220,230,.15);
+        0 0 10px rgba(75,220,230,.45),
+        0 0 24px rgba(75,220,230,.2);
 }
 
 #unit {
-    margin-top: 6px;
+    margin-top: 5px;
 
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 3px;
 
-    color: rgba(104,222,225,.85);
-    padding-left: 3px;
+    color: rgba(130,230,230,.95);
 }
 
-/* Общие параметры полосок */
+/* ПРОБЕГ */
+
+#mileage {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 11px;
+
+    padding: 3px 9px;
+    border-radius: 6px;
+
+    background: rgba(5, 18, 24, .58);
+    border: 1px solid rgba(160, 225, 230, .12);
+}
+
+#mileageLabel {
+    color: rgba(170, 205, 210, .8);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#mileageVal {
+    color: #e7ffff;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+
+/* ПОЛОСКИ СОСТОЯНИЯ */
 
 .status-row {
     position: absolute;
@@ -149,28 +166,39 @@ body {
     align-items: center;
     gap: 8px;
 
-    width: 158px;
-    height: 15px;
+    width: 174px;
+    height: 19px;
+
+    padding: 2px 7px;
+
+    background: rgba(5, 18, 24, .78);
+    border: 1px solid rgba(180, 225, 230, .17);
+    border-radius: 7px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.22);
 }
 
-/* Топливо */
-
 #fuelrow {
-    bottom: 27px;
+    bottom: 29px;
+}
+
+#durabilityrow {
+    bottom: 7px;
 }
 
 #fuelIcon,
 #durabilityIcon {
     flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.5));
 }
 
 #fuelbar,
 #durabilitybar {
     flex: 1;
-    height: 3px;
+    height: 4px;
 
     border-radius: 5px;
-    background: rgba(255,255,255,.16);
+    background: rgba(255,255,255,.19);
     overflow: hidden;
 }
 
@@ -178,7 +206,6 @@ body {
 #durabilityFill {
     height: 100%;
     width: 0%;
-
     border-radius: 5px;
 
     transition: width .25s ease, background .25s ease;
@@ -189,19 +216,15 @@ body {
     box-shadow: 0 0 8px rgba(53,203,212,.5);
 }
 
-#fuelFill.warn {
+#fuelFill.warn,
+#durabilityFill.warn {
     background: #e8b65b;
 }
 
-#fuelFill.low {
+#fuelFill.low,
+#durabilityFill.low {
     background: #ed5968;
-    animation: fuelpulse 1s ease-in-out infinite;
-}
-
-/* Прочность */
-
-#durabilityrow {
-    bottom: 7px;
+    animation: pulse 1s ease-in-out infinite;
 }
 
 #durabilityFill {
@@ -209,93 +232,107 @@ body {
     box-shadow: 0 0 8px rgba(85,201,165,.35);
 }
 
-#durabilityFill.warn {
-    background: #e8b65b;
-}
-
-#durabilityFill.low {
-    background: #ed5968;
-    animation: fuelpulse 1s ease-in-out infinite;
-}
-
-@keyframes fuelpulse {
+@keyframes pulse {
     50% { opacity: .4; }
 }
 
 .status-value {
-    width: 32px;
+    width: 35px;
     flex-shrink: 0;
 
     text-align: right;
 
+    color: #f4ffff;
     font-family: 'Orbitron', monospace;
-    font-size: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 
-    color: rgba(220,245,245,.85);
+    text-shadow:
+        0 1px 2px rgba(0,0,0,.95),
+        0 0 5px rgba(0,0,0,.7);
 }
 
-/* Индикаторы */
+/* ИНДИКАТОРЫ ТРАНСПОРТА */
 
-#leds {
+#vehicleStatus {
     position: absolute;
     left: 50%;
-    bottom: -23px;
+    bottom: -22px;
 
     transform: translateX(-50%);
 
     display: flex;
     justify-content: center;
-    gap: 15px;
+    align-items: center;
+    gap: 9px;
 
-    width: 190px;
+    width: 230px;
 }
 
-.led {
+.vehicle-indicator {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
 
-    height: 19px;
+    min-width: 62px;
+    height: 25px;
+    padding: 3px 7px;
 
-    background: transparent;
-    border: none;
+    background: rgba(5, 18, 24, .72);
+    border: 1px solid rgba(180, 225, 230, .12);
+    border-radius: 7px;
 
-    transition: .2s;
+    color: rgba(210, 225, 230, .38);
+    transition: .2s ease;
 }
 
-.led b {
-    font-family: 'Orbitron', monospace;
-    font-size: 10px;
-    color: rgba(255,255,255,.35);
+.vehicle-indicator svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.led i {
-    font-style: normal;
+.vehicle-indicator span {
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1px;
-
-    color: rgba(255,255,255,.4);
+    letter-spacing: .5px;
+    color: currentColor;
 }
 
-.led.on b {
-    color: #62e2df;
-    text-shadow: 0 0 9px rgba(57,217,223,.7);
+.vehicle-indicator.active {
+    color: #70e1d4;
+    background: rgba(35, 145, 140, .16);
+    border-color: rgba(90, 220, 205, .32);
+
+    box-shadow: 0 0 9px rgba(60, 200, 190, .08);
 }
 
-.led.on i {
-    color: rgba(160,230,225,.85);
+.vehicle-indicator.inactive {
+    color: rgba(210, 225, 230, .38);
 }
 
-/* SVG */
+.vehicle-indicator.warning {
+    color: #efb75f;
+    background: rgba(200, 145, 50, .12);
+    border-color: rgba(230, 175, 80, .3);
+}
+
+/* SVG ЦИФЕРБЛАТА */
 
 svg circle {
     fill: none;
 }
 
 #track {
-    stroke: rgba(255,255,255,.13);
+    stroke: rgba(255,255,255,.15);
     stroke-width: 6;
     stroke-linecap: round;
 }
@@ -308,12 +345,12 @@ svg circle {
 }
 
 .tick {
-    stroke: rgba(255,255,255,.28);
+    stroke: rgba(255,255,255,.30);
     stroke-width: 1.2;
 }
 
 .tick.major {
-    stroke: rgba(140,225,225,.8);
+    stroke: rgba(140,225,225,.85);
     stroke-width: 1.8;
 }
 
@@ -321,19 +358,24 @@ svg circle {
     font-family: 'Orbitron', monospace;
     font-size: 8px;
     font-weight: 600;
-    fill: rgba(205,240,240,.7);
+    fill: rgba(230,250,250,.88);
+
+    paint-order: stroke;
+    stroke: rgba(5, 18, 24, .7);
+    stroke-width: 2px;
+    stroke-linejoin: round;
 }
 
-/* Адаптация */
+/* АДАПТАЦИЯ */
 
 @media(max-height: 600px) {
     #stage {
-        transform: translateY(10px) scale(.8);
+        transform: scale(.8) translateY(10px);
         transform-origin: right bottom;
     }
 
     #stage.on {
-        transform: translateY(0) scale(.8);
+        transform: scale(.8) translateY(0);
     }
 }
 </style>
@@ -347,10 +389,9 @@ svg circle {
 
         <div id="gaugeWrap">
 
-            <svg id="gauge" viewBox="0 0 198 198">
+            <svg id="gauge" viewBox="0 0 220 220">
 
                 <defs>
-
                     <linearGradient id="gradSpeed" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0" stop-color="#55dce0"/>
                         <stop offset=".55" stop-color="#8af0dc"/>
@@ -364,39 +405,41 @@ svg circle {
                             <feMergeNode in="SourceGraphic"/>
                         </feMerge>
                     </filter>
-
                 </defs>
 
                 <circle id="track"
-                    cx="99" cy="99" r="75"
-                    transform="rotate(135 99 99)"/>
+                    cx="110" cy="110" r="84"
+                    transform="rotate(135 110 110)"/>
 
                 <g id="ticks"></g>
 
                 <circle id="arcFg"
-                    cx="99" cy="99" r="75"
-                    transform="rotate(135 99 99)"/>
+                    cx="110" cy="110" r="84"
+                    transform="rotate(135 110 110)"/>
 
             </svg>
 
             <div id="readout">
                 <div id="speedVal">0</div>
                 <div id="unit">КМ/Ч</div>
+
+                <div id="mileage">
+                    <span id="mileageLabel">ПРОБЕГ</span>
+                    <span id="mileageVal">0 км</span>
+                </div>
             </div>
 
         </div>
 
-        <!-- Топливо -->
+        <!-- ТОПЛИВО -->
 
         <div id="fuelrow" class="status-row">
 
-            <svg id="fuelIcon" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <svg id="fuelIcon" width="16" height="16" viewBox="0 0 24 24" fill="none">
                 <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"
                     stroke="#76dfe0" stroke-width="1.6"/>
-
                 <path d="M4 21h12M8 7h4v5H8z"
                     stroke="#76dfe0" stroke-width="1.5"/>
-
                 <path d="M15 8h2l2 3v7a2 2 0 0 0 4 0v-7l-3-4"
                     stroke="#76dfe0" stroke-width="1.5"/>
             </svg>
@@ -409,20 +452,18 @@ svg circle {
 
         </div>
 
-        <!-- Прочность -->
+        <!-- ПРОЧНОСТЬ -->
 
         <div id="durabilityrow" class="status-row">
 
-            <svg id="durabilityIcon" width="15" height="15"
+            <svg id="durabilityIcon" width="16" height="16"
                  viewBox="0 0 24 24" fill="none">
-
                 <path
                     d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3.5 17.5a2.1 2.1 0 0 0 3 3l4.8-4.8a5 5 0 0 0 6.4-6.4l-3.1 3.1-3.5-3.5 3.6-2.6Z"
                     stroke="#79dcb7"
                     stroke-width="1.6"
                     stroke-linecap="round"
                     stroke-linejoin="round"/>
-
             </svg>
 
             <div id="durabilitybar">
@@ -433,16 +474,45 @@ svg circle {
 
         </div>
 
-        <div id="leds">
+        <!-- СОСТОЯНИЕ ТРАНСПОРТА -->
 
-            <div class="led" id="ledE">
-                <b>E</b>
-                <i>ДВИГАТЕЛЬ</i>
+        <div id="vehicleStatus">
+
+            <!-- Двигатель -->
+
+            <div class="vehicle-indicator inactive" id="engineIndicator">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 10h3l2-3h7l2 3h3v9h-3l-2 2H8l-2-2H3z"/>
+                    <path d="M8 7V4h5"/>
+                    <path d="M19 12h2v5h-2"/>
+                    <path d="M9 12l2 2-2 2"/>
+                    <path d="M14 12l-2 2 2 2"/>
+                </svg>
+                <span>МОТОР</span>
             </div>
 
-            <div class="led" id="ledL">
-                <b>L</b>
-                <i>ФАРЫ</i>
+            <!-- Двери -->
+
+            <div class="vehicle-indicator inactive" id="doorIndicator">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 21V5l12-2v18"/>
+                    <path d="M5 21h14"/>
+                    <path d="M14 12h.01"/>
+                    <path d="M17 3l3 2v14"/>
+                </svg>
+                <span>ДВЕРИ</span>
+            </div>
+
+            <!-- Фары -->
+
+            <div class="vehicle-indicator inactive" id="lightsIndicator">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5a7 7 0 0 0 0 14c2.5 0 4-3 4-7s-1.5-7-4-7Z"/>
+                    <path d="M19 8l3-1"/>
+                    <path d="M19 12h4"/>
+                    <path d="M19 16l3 1"/>
+                </svg>
+                <span>ФАРЫ</span>
             </div>
 
         </div>
@@ -462,9 +532,10 @@ var $ = function(id) {
 
 var MAX_SPEED = 240;
 var SWEEP = 240;
-var CX = 99;
-var CY = 99;
-var R = 75;
+
+var CX = 110;
+var CY = 110;
+var R = 84;
 
 var C = 2 * Math.PI * R;
 var ARC = C * (SWEEP / 360);
@@ -478,8 +549,11 @@ var fuelVal = $('fuelVal');
 var durabilityFill = $('durabilityFill');
 var durabilityVal = $('durabilityVal');
 
-var ledE = $('ledE');
-var ledL = $('ledL');
+var mileageVal = $('mileageVal');
+
+var engineIndicator = $('engineIndicator');
+var doorIndicator = $('doorIndicator');
+var lightsIndicator = $('lightsIndicator');
 
 var arcFg = $('arcFg');
 var track = $('track');
@@ -492,10 +566,7 @@ arcFg.setAttribute('stroke-dashoffset', ARC);
 
 /* =================================================
    РИСКИ И ЦИФРЫ
-
-   Важно: группа больше не поворачивается целиком.
-   Начальный угол 135 градусов учитывается при
-   расчёте координат, поэтому текст не переворачивается.
+   Текст не вращается вместе с группой.
 ================================================= */
 
 var NS = 'http://www.w3.org/2000/svg';
@@ -507,8 +578,8 @@ for(var d = 0; d <= SWEEP; d += 5) {
 
     var a = (d + 135) * Math.PI / 180;
 
-    var r1 = 90;
-    var r0 = 90 - (major ? 8 : 4);
+    var r1 = 101;
+    var r0 = 101 - (major ? 8 : 4);
 
     var line = document.createElementNS(NS, 'line');
 
@@ -528,8 +599,8 @@ for(var d = 0; d <= SWEEP; d += 5) {
 
         var text = document.createElementNS(NS, 'text');
 
-        text.setAttribute('x', CX + 65 * Math.cos(a));
-        text.setAttribute('y', CY + 65 * Math.sin(a) + 3);
+        text.setAttribute('x', CX + 74 * Math.cos(a));
+        text.setAttribute('y', CY + 74 * Math.sin(a) + 3);
 
         text.setAttribute('text-anchor', 'middle');
         text.setAttribute('class', 'ticklbl');
@@ -550,7 +621,9 @@ var target = {
     fuel: 0,
     durability: 0,
     engine: 0,
-    lights: 0
+    lights: 0,
+    doorOpen: 0,
+    mileage: 0
 };
 
 var disp = {
@@ -559,15 +632,26 @@ var disp = {
 
 
 /*
-    Параметры:
+    updateSpeedo:
+
     speed      — скорость
-    fuel       — топливо (0-100)
-    engine     — двигатель
-    lights     — фары
-    durability — прочность транспорта (0-100)
+    fuel       — топливо 0-100
+    engine     — двигатель: 1 включен / 0 выключен
+    lights     — фары: 1 включены / 0 выключены
+    durability — прочность 0-100
+    doorOpen   — двери: 1 открыты / 0 закрыты
+    mileage    — пробег в километрах
 */
 
-function update(speed, fuel, engine, lights, durability) {
+function update(
+    speed,
+    fuel,
+    engine,
+    lights,
+    durability,
+    doorOpen,
+    mileage
+) {
 
     target.speed = Math.max(0, +speed || 0);
     target.fuel = Math.max(0, Math.min(100, +fuel || 0));
@@ -579,6 +663,9 @@ function update(speed, fuel, engine, lights, durability) {
 
     target.engine = engine ? 1 : 0;
     target.lights = lights ? 1 : 0;
+    target.doorOpen = doorOpen ? 1 : 0;
+
+    target.mileage = Math.max(0, +mileage || 0);
 
     stage.classList.add('on');
 }
@@ -595,7 +682,35 @@ function hide() {
 
 
 /* =================================================
-   ПЛАВНЫЙ РЕНДЕР
+   ФОРМАТИРОВАНИЕ ПРОБЕГА
+================================================= */
+
+function formatMileage(value) {
+    var rounded = Math.floor(Math.max(0, value));
+    return String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' км';
+}
+
+
+/* =================================================
+   ИНДИКАТОРЫ
+================================================= */
+
+function setIndicator(element, active, warning) {
+
+    element.classList.remove('active', 'inactive', 'warning');
+
+    if(warning) {
+        element.classList.add('warning');
+    } else if(active) {
+        element.classList.add('active');
+    } else {
+        element.classList.add('inactive');
+    }
+}
+
+
+/* =================================================
+   РЕНДЕР
 ================================================= */
 
 function render() {
@@ -636,10 +751,33 @@ function render() {
         target.durability <= 15 ? 'low' :
         target.durability <= 35 ? 'warn' : '';
 
-    /* Индикаторы */
+    /* Пробег */
 
-    ledE.classList.toggle('on', !!target.engine);
-    ledL.classList.toggle('on', !!target.lights);
+    mileageVal.textContent = formatMileage(target.mileage);
+
+    /* Двигатель */
+
+    setIndicator(
+        engineIndicator,
+        target.engine,
+        false
+    );
+
+    /* Двери: открытое состояние выделяется предупреждением */
+
+    setIndicator(
+        doorIndicator,
+        !target.doorOpen,
+        !!target.doorOpen
+    );
+
+    /* Фары */
+
+    setIndicator(
+        lightsIndicator,
+        target.lights,
+        false
+    );
 
     requestAnimationFrame(render);
 }
@@ -653,7 +791,15 @@ requestAnimationFrame(render);
 
 if(window.cef && typeof cef.on === 'function') {
 
-    cef.on('updateSpeedo', function(speed, fuel, engine, lights, durability) {
+    cef.on('updateSpeedo', function(
+        speed,
+        fuel,
+        engine,
+        lights,
+        durability,
+        doorOpen,
+        mileage
+    ) {
 
         if(typeof speed === 'string') {
 
@@ -664,13 +810,23 @@ if(window.cef && typeof cef.on === 'function') {
                 p[1],
                 p[2],
                 p[3],
-                p[4]
+                p[4],
+                p[5],
+                p[6]
             );
 
             return;
         }
 
-        update(speed, fuel, engine, lights, durability);
+        update(
+            speed,
+            fuel,
+            engine,
+            lights,
+            durability,
+            doorOpen,
+            mileage
+        );
     });
 
     cef.on('showSpeedo', show);
@@ -678,7 +834,7 @@ if(window.cef && typeof cef.on === 'function') {
 
 } else {
 
-    /* Демо-режим */
+    /* ДЕМО-РЕЖИМ */
 
     var t = 0;
 
@@ -691,7 +847,9 @@ if(window.cef && typeof cef.on === 'function') {
             Math.max(0, Math.min(100, 55 + Math.sin(t * 0.35) * 50)),
             1,
             Math.sin(t * 0.8) > 0 ? 1 : 0,
-            Math.max(0, Math.min(100, 80 + Math.sin(t * 0.2) * 20))
+            Math.max(0, Math.min(100, 80 + Math.sin(t * 0.2) * 20)),
+            Math.sin(t * 0.3) > 0.8 ? 1 : 0,
+            12845 + Math.floor(t * 2)
         );
 
     }, 180);
