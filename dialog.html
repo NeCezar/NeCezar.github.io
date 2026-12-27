@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,10 +7,6 @@
 <title>WaterFall RolePlay | Dialog</title>
 
 <style>
-/* =====================================================
-   WATERFALL ROLEPLAY — DIALOG SYSTEM
-===================================================== */
-
 :root {
     --wf-bg: #142d38;
     --wf-text: #f1f7fa;
@@ -36,9 +33,7 @@ body {
     user-select: none;
 }
 
-/* =====================================================
-   ROOT
-===================================================== */
+/* ROOT */
 
 #wf-dialog-root {
     position: fixed;
@@ -57,9 +52,7 @@ body {
     display: none !important;
 }
 
-/* =====================================================
-   WINDOW
-===================================================== */
+/* WINDOW */
 
 .wf-dialog {
     width: min(960px, calc(100vw - 40px));
@@ -80,9 +73,7 @@ body {
     pointer-events: auto;
 }
 
-/* =====================================================
-   HEADER
-===================================================== */
+/* HEADER */
 
 .wf-dialog__top {
     min-height: 57px;
@@ -105,9 +96,7 @@ body {
     font-weight: 400;
 }
 
-/* =====================================================
-   CONTENT
-===================================================== */
+/* CONTENT */
 
 .wf-dialog__content {
     min-height: 0;
@@ -136,9 +125,7 @@ body {
     white-space: pre-wrap;
 }
 
-/* =====================================================
-   INFORMATION ROW
-===================================================== */
+/* INFORMATION ROW */
 
 .wf-dialog__info {
     display: flex;
@@ -161,9 +148,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* =====================================================
-   INPUT
-===================================================== */
+/* INPUT */
 
 .wf-dialog__input {
     display: block;
@@ -193,9 +178,7 @@ body {
     color: rgba(218, 235, 243, .40);
 }
 
-/* =====================================================
-   LIST
-===================================================== */
+/* LIST */
 
 .wf-dialog__list {
     display: flex;
@@ -232,9 +215,7 @@ body {
     border-color: rgba(98, 223, 245, .50);
 }
 
-/* =====================================================
-   TABLIST
-===================================================== */
+/* TABLIST */
 
 .wf-dialog__table-wrap {
     width: 100%;
@@ -280,9 +261,7 @@ body {
     background: rgba(98, 223, 245, .13);
 }
 
-/* =====================================================
-   FOOTER / BUTTONS
-===================================================== */
+/* FOOTER / BUTTONS */
 
 .wf-dialog__footer {
     display: flex;
@@ -332,9 +311,7 @@ body {
     border-color: #65d9eb;
 }
 
-/* =====================================================
-   SCROLLBAR
-===================================================== */
+/* SCROLLBAR */
 
 .wf-dialog__content::-webkit-scrollbar {
     width: 5px;
@@ -345,9 +322,7 @@ body {
     border-radius: 10px;
 }
 
-/* =====================================================
-   RESPONSIVE
-===================================================== */
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
     .wf-dialog {
@@ -405,11 +380,6 @@ body {
 </div>
 
 <script>
-/* =====================================================
-   WATERFALL ROLEPLAY
-   CEF DIALOG SYSTEM
-===================================================== */
-
 const WFDialog = (() => {
 
     const TYPES = {
@@ -432,6 +402,44 @@ const WFDialog = (() => {
        HELPERS
     ================================================= */
 
+    // Обработка цветовых тегов SA-MP: {RRGGBB}
+    function appendColoredText(parent, text) {
+        const value = String(text ?? '');
+        const pattern = /\{([0-9A-Fa-f]{6})\}/g;
+
+        let lastIndex = 0;
+        let currentColor = null;
+        let match;
+
+        function appendPart(part) {
+            if (!part) return;
+
+            if (currentColor) {
+                const span = document.createElement('span');
+
+                span.style.color = currentColor;
+                span.textContent = part;
+
+                parent.appendChild(span);
+            } else {
+                parent.appendChild(
+                    document.createTextNode(part)
+                );
+            }
+        }
+
+        while ((match = pattern.exec(value)) !== null) {
+            appendPart(
+                value.substring(lastIndex, match.index)
+            );
+
+            currentColor = '#' + match[1];
+            lastIndex = pattern.lastIndex;
+        }
+
+        appendPart(value.substring(lastIndex));
+    }
+
     function createElement(tag, className, text) {
         const element = document.createElement(tag);
 
@@ -440,7 +448,7 @@ const WFDialog = (() => {
         }
 
         if (text !== undefined && text !== null) {
-            element.textContent = String(text);
+            appendColoredText(element, text);
         }
 
         return element;
@@ -661,7 +669,8 @@ const WFDialog = (() => {
 
         clear();
 
-        title.textContent = caption || '';
+        title.replaceChildren();
+        appendColoredText(title, caption || '');
 
         switch (current.type) {
             case TYPES.MSGBOX:
@@ -750,7 +759,6 @@ const WFDialog = (() => {
 
     if (typeof cef !== 'undefined' && cef.on) {
         cef.on('wf:dialog:open', (id, type, caption, text, btn1, btn2) => {
-            console.log('[WF DIALOG] OPEN EVENT:', id, type, caption, text, btn1, btn2);
             open(id, type, caption, text, btn1, btn2);
         });
 
