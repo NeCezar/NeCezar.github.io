@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WaterFall RP — Notifications</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+
+:root {
+    --panel: rgba(30, 48, 55, 0.91);
+    --border: rgba(174, 202, 205, 0.17);
+    --text: #edf4f3;
+    --muted: #9eafb1;
+    --accent: #82c9bd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Roboto', sans-serif;
+    pointer-events: none;
+}
+
+#notification-container {
+    position: absolute;
+    top: 34px;
+    right: 34px;
+
+    width: 330px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    position: relative;
+
+    width: 100%;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px 16px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateX(24px);
+
+    animation: notification-in .28s ease forwards;
+}
+
+.notification::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 13px;
+    bottom: 13px;
+
+    width: 3px;
+
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+}
+
+.notification.success {
+    --accent: #83c9a2;
+}
+
+.notification.warning {
+    --accent: #dfbd79;
+}
+
+.notification.error {
+    --accent: #d98b86;
+}
+
+.notification.info {
+    --accent: #82c9bd;
+}
+
+.notification-icon {
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--accent);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 0.15px;
+
+    margin-bottom: 5px;
+}
+
+.notification-message {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+.notification-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    height: 2px;
+    width: 100%;
+
+    background: var(--accent);
+    opacity: 0.65;
+
+    transform-origin: left;
+    animation: notification-progress linear forwards;
+}
+
+.notification.removing {
+    animation: notification-out .22s ease forwards;
+}
+
+@keyframes notification-in {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes notification-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+@keyframes notification-progress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="notification-container"></div>
+
+<script>
+const WFNotify = (() => {
+    const container = document.getElementById(
+        'notification-container'
+    );
+
+    const icons = {
+        info: 'i',
+        success: '✓',
+        warning: '!',
+        error: '×'
+    };
+
+    function show(title, message, type = 'info', duration = 3500) {
+        const allowedTypes = [
+            'info',
+            'success',
+            'warning',
+            'error'
+        ];
+
+        if (!allowedTypes.includes(type)) {
+            type = 'info';
+        }
+
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+
+        const icon = document.createElement('div');
+        icon.className = 'notification-icon';
+        icon.textContent = icons[type];
+
+        const content = document.createElement('div');
+        content.className = 'notification-content';
+
+        const heading = document.createElement('div');
+        heading.className = 'notification-title';
+        heading.textContent = title;
+
+        const description = document.createElement('div');
+        description.className = 'notification-message';
+        description.textContent = message;
+
+        const progress = document.createElement('div');
+        progress.className = 'notification-progress';
+        progress.style.animationDuration = `${duration}ms`;
+
+        content.appendChild(heading);
+        content.appendChild(description);
+
+        notification.appendChild(icon);
+        notification.appendChild(content);
+        notification.appendChild(progress);
+
+        container.appendChild(notification);
+
+        // Ограничиваем количество уведомлений.
+        while (container.children.length > 4) {
+            remove(container.firstElementChild);
+        }
+
+        const timeout = setTimeout(() => {
+            remove(notification);
+        }, duration);
+
+        notification.dataset.timeout = timeout;
+
+        return notification;
+    }
+
+    function remove(notification) {
+        if (!notification || notification.dataset.removing) {
+            return;
+        }
+
+        notification.dataset.removing = '1';
+        clearTimeout(Number(notification.dataset.timeout));
+
+        notification.classList.add('removing');
+
+        setTimeout(() => {
+            notification.remove();
+        }, 230);
+    }
+
+    return {
+        show,
+        remove
+    };
+})();
+
+// Пример демонстрации.
+// Удали этот блок перед интеграцией с сервером.
+window.addEventListener('DOMContentLoaded', () => {
+    WFNotify.show(
+        'Система',
+        'Добро пожаловать на WaterFall RolePlay!',
+        'success',
+        4500
+    );
+});
+</script>
+
+</body>
+</html>
